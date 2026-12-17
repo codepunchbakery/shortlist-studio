@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortlist Studio — AI-Era ATS Resume Optimization</title>
+  <meta name="description" content="Pass the AI screening filter and get shortlisted. We rebuild your resume for one target role in 48–72 hours so you pass Applicant Tracking Systems and land interviews." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Brand Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0B1120',
+            slateSurface: '#111827',
+            emeraldBrand: '#10B981',
+          },
+          boxShadow: {
+            'card': '0 4px 24px -4px rgba(11, 17, 32, 0.08), 0 1px 3px 0 rgba(11, 17, 32, 0.04)',
+            'elevated': '0 24px 56px -12px rgba(11, 17, 32, 0.25)',
+            'glow': '0 0 40px -10px rgba(16, 185, 129, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural grid for the dark-navy hero */
+    .bg-hero-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    }
+
+    /* Circular progress ring animation */
+    .ring-progress {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+    }
+
+    /* Smooth FAQ accordion transitions */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Selected add-on card state */
+    .addon-option:has(input:checked) {
+      border-color: #10B981;
+      background-color: #ECFDF5;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-emerald-100 selection:text-slate-900 overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY NAVIGATION BAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-midnight/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-slate-800/90 border border-slate-700 flex items-center justify-center relative group-hover:border-emerald-500/60 transition-colors">
+          <!-- Document SVG Icon with Emerald Checkmark -->
+          <svg class="w-5 h-5 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h4m5-9.5V19a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h7.5L19 8.5z" />
+          </svg>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center ring-2 ring-midnight">
+            <svg class="w-2.5 h-2.5 text-midnight" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+        </div>
+        <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-white uppercase">
+          Shortlist <span class="text-emerald-400">Studio</span>
+        </span>
+      </a>
+
+      <!-- Desktop Anchor Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#before-after" class="hover:text-white transition-colors">Before &amp; After</a>
+        <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Desktop Primary CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="https://codepunchbakery.gumroad.com/l/shortlist-resume" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-midnight bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-all active:scale-[0.98]">
+          Get Started — $49
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-midnight border-t border-slate-800 px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <a href="#before-after" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Before &amp; After</a>
+      <a href="#how-it-works" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">How It Works</a>
+      <a href="#pricing" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">Pricing</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800">FAQ</a>
+      <div class="pt-3">
+        <a href="https://codepunchbakery.gumroad.com/l/shortlist-resume" target="_blank" rel="noopener noreferrer" class="block w-full text-center px-4 py-3 text-sm font-bold text-midnight bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm">
+          Get Started — $49
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION (DARK NAVY / SLATE #0B1120)                           -->
+    <!-- ===================================================================== -->
+    <section class="relative bg-midnight text-white overflow-hidden border-b border-slate-800">
+      <!-- Subtle Grid & Radial Glow -->
+      <div class="absolute inset-0 bg-hero-grid pointer-events-none"></div>
+      <div class="absolute -top-24 right-0 w-[520px] h-[520px] bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Copy & Primary CTAs -->
+          <div class="lg:col-span-6">
+            <!-- Eyebrow Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 mb-6">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span class="text-xs font-bold tracking-wider text-emerald-300 uppercase">Beta Launch • Limited $49 Spots</span>
+            </div>
+
+            <!-- Bold Headline -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.1rem] leading-[1.1] tracking-tight text-white mb-5">
+              Pass the AI Screening Filter. <span class="text-emerald-400">Get Shortlisted.</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl">
+              Most qualified candidates get auto-rejected by Applicant Tracking Systems before a human ever sees their resume. We rebuild your resume for one target role so you pass the software and land the interview.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-6">
+              <a href="https://codepunchbakery.gumroad.com/l/shortlist-resume" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold text-midnight bg-emerald-400 hover:bg-emerald-300 rounded-xl shadow-glow transition-all active:scale-[0.98]">
+                <span>Optimize My Resume — $49</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#before-after" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl transition-all">
+                See Before &amp; After
+              </a>
+            </div>
+
+            <!-- Trust Micro-copy -->
+            <p class="text-xs sm:text-sm text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                48–72h delivery
+              </span>
+              <span class="text-slate-600">•</span>
+              <span>.DOCX &amp; .PDF</span>
+              <span class="text-slate-600">•</span>
+              <span>1 round of revisions</span>
+            </p>
+          </div>
+
+          <!-- Right Column: Interactive ATS Audit Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-700/80 shadow-elevated p-5 sm:p-7">
+              <!-- Card Header & Interactive Toggle -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
+                <div>
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Live ATS Audit Preview</p>
+                  <p class="text-xs text-slate-300 mt-0.5">Target Role: <span class="font-semibold text-white">Project Manager</span></p>
+                </div>
+
+                <!-- Interactive Before / After Toggle Button -->
+                <div class="inline-flex p-1 rounded-lg bg-slate-950 border border-slate-800" role="tablist" aria-label="ATS Audit State">
+                  <button id="hero-toggle-before" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white">
+                    Before
+                  </button>
+                  <button id="hero-toggle-after" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-emerald-500 text-midnight shadow-xs">
+                    After
+                  </button>
+                </div>
+              </div>
+
+              <!-- Circular Score Ring + Status Summary -->
+              <div class="flex flex-col sm:flex-row items-center gap-6 mb-6">
+                <!-- SVG Circular Progress Ring -->
+                <div class="relative w-32 h-32 shrink-0">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#1E293B" stroke-width="10" />
+                    <circle id="audit-ring" cx="60" cy="60" r="50" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="ring-progress" />
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span id="audit-score-text" class="font-display font-extrabold text-3xl text-white">96%</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ATS Match</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Status Details -->
+                <div class="flex-1 text-center sm:text-left">
+                  <span id="audit-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2.5">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Shortlisted for Human Review
+                  </span>
+                  <h3 id="audit-title" class="font-display font-bold text-lg text-white mb-1">
+                    After: 96% ATS Match — Shortlisted
+                  </h3>
+                  <p id="audit-desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    Clean single-column hierarchy parsed cleanly with exact role keywords and quantified impact.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Metric Checks Grid -->
+              <div id="audit-metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Populated & updated cleanly via JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. THE PROBLEM / WHY RESUMES FAIL (3 CONCISE FEATURE CARDS)           -->
+    <!-- ===================================================================== -->
+    <section class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 sm:mb-14">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2.5">Why Resumes Fail</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-slate-900 mb-4">
+            Great Experience Still Gets Auto-Rejected
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            Before a recruiter ever reads your story, automated screening software scores your file. Here are the three silent traps that keep qualified professionals out of interviews.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Card 1: Unreadable Layouts -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200/90 p-7 hover:border-slate-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 shadow-xs mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Unreadable Layouts</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Multi-column templates, tables, icons, and text boxes scramble ATS parsers—causing your job titles, dates, and skills to import as blank or garbled text.
+            </p>
+          </div>
+
+          <!-- Card 2: Missing Job Keywords -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200/90 p-7 hover:border-slate-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 shadow-xs mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Missing Job Keywords</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Generic resumes fail automated relevance scoring. If your phrasing doesn't align with the exact hard skills in the job description, you sink to the bottom of the stack.
+            </p>
+          </div>
+
+          <!-- Card 3: Buried Impact -->
+          <div class="bg-slate-50 rounded-2xl border border-slate-200/90 p-7 hover:border-slate-300 hover:shadow-card transition-all">
+            <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-900 shadow-xs mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Buried Impact</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Listing vague daily duties makes you blend in. Once a human recruiter skims your resume for 6 seconds, they look for measurable results—not job descriptions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE BEFORE & AFTER SHOWCASE (#before-after)                -->
+    <!-- ===================================================================== -->
+    <section id="before-after" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2.5">Before &amp; After Showcase</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-slate-900 mb-4">
+            See How We Rebuild a Resume to Pass ATS
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Compare a generic, multi-column resume against our single-column, keyword-aligned rewrite for a <span class="font-semibold text-slate-900">Project Manager</span> role.
+          </p>
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="flex justify-center mb-8">
+          <div class="inline-flex p-1.5 bg-slate-200/80 rounded-xl border border-slate-200">
+            <button id="showcase-tab-before" type="button" class="px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900">
+              Before: Filtered Out
+            </button>
+            <button id="showcase-tab-after" type="button" class="px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-xs">
+              After: ATS Shortlisted
+            </button>
+          </div>
+        </div>
+
+        <!-- Showcase Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card overflow-hidden">
+          <!-- Status Header Bar -->
+          <div class="px-5 sm:px-8 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="showcase-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span id="showcase-status" class="text-sm font-semibold text-slate-900">After: 96% ATS Match • Shortlisted</span>
+            </div>
+            <span class="text-xs font-medium text-slate-500">Target Role: Project Manager</span>
+          </div>
+
+          <!-- BEFORE TAB CONTENT -->
+          <div id="showcase-view-before" class="hidden p-6 sm:p-10">
+            <!-- Red Warning Banner -->
+            <div class="mb-6 flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-800">
+              <span class="font-bold uppercase tracking-wide text-rose-700">ATS Parse Warning (36% Match):</span>
+              <span>2-column sidebar &amp; embedded tables caused employment dates and core skills to drop during scanning.</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <!-- Problematic Sidebar -->
+              <div class="md:col-span-4 p-4 rounded-xl bg-slate-100 border border-dashed border-rose-300">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Skills (Text Box Sidebar)</p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Teamwork, Communication, Hard Worker, Microsoft Word, Time Management, Organization
+                </p>
+                <span class="inline-block mt-3 text-[11px] font-semibold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded">
+                  Missing role-specific hard skills
+                </span>
+              </div>
+
+              <!-- Generic Bullets -->
+              <div class="md:col-span-8 space-y-4">
+                <div>
+                  <h4 class="font-display font-bold text-lg text-slate-900">Project Coordinator — Horizon Solutions</h4>
+                  <p class="text-xs text-slate-500">2021 – Present</p>
+                </div>
+
+                <ul class="space-y-3.5 text-sm text-slate-700">
+                  <li class="flex flex-col gap-1.5">
+                    <span>• Responsible for managing project schedules and helping the team finish tasks on time.</span>
+                    <span class="self-start text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
+                      Generic duty — zero measurable impact
+                    </span>
+                  </li>
+                  <li class="flex flex-col gap-1.5">
+                    <span>• Talked with clients and different departments to make sure everyone was on the same page.</span>
+                    <span class="self-start text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
+                      Missing keywords: "Agile/Scrum", "Stakeholder Management", "Jira"
+                    </span>
+                  </li>
+                  <li class="flex flex-col gap-1.5">
+                    <span>• Helped track project budgets and kept costs from going over what was planned.</span>
+                    <span class="self-start text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
+                      No budget size, percentage, or scope metrics
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- AFTER TAB CONTENT (Default Active) -->
+          <div id="showcase-view-after" class="p-6 sm:p-10">
+            <!-- Clean Single-Column Header -->
+            <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-5 border-b border-slate-200">
+              <div>
+                <h4 class="font-display font-bold text-lg sm:text-xl text-slate-900">Project Manager | Horizon Solutions</h4>
+                <p class="text-xs font-medium text-emerald-700 mt-0.5">100% ATS-Compliant Single-Column Format • No Text Boxes or Tables</p>
+              </div>
+              <span class="text-sm font-semibold text-slate-600">Jan 2021 – Present</span>
+            </div>
+
+            <!-- Quantified & Keyword-Aligned Bullets -->
+            <ul class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>
+                  Directed <mark class="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded border border-emerald-200">end-to-end project lifecycle</mark> for 14 enterprise software rollouts using <mark class="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded border border-emerald-200">Agile/Scrum</mark> and <mark class="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded border border-emerald-200">Jira</mark>, improving on-time delivery from 74% to <strong class="text-slate-900">96%</strong>.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>
+                  Led <mark class="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded border border-emerald-200">cross-functional stakeholder management</mark> across Engineering, Product, and Client teams, reducing scope-creep delays by <strong class="text-slate-900">31%</strong> and lifting client CSAT to <strong class="text-slate-900">4.9/5.0</strong>.
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span>
+                  Managed <strong class="text-slate-900">$1.8M</strong> in annual <mark class="bg-emerald-50 text-emerald-800 font-semibold px-1.5 py-0.5 rounded border border-emerald-200">budget forecasting &amp; risk mitigation</mark>, consistently delivering milestones <strong class="text-slate-900">9% under budget</strong> without sacrificing release quality.
+                </span>
+              </li>
+            </ul>
+
+            <!-- Keyword Alignment Footer -->
+            <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-xs text-slate-500">
+                <span class="inline-block w-3 h-3 rounded bg-emerald-100 border border-emerald-300"></span>
+                <span>Emerald highlights = exact keywords matched to the target job description</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                96% ATS Match • Passed Workday &amp; Greenhouse
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. HOW IT WORKS (#how-it-works — 3 CLEAN NUMBERED STEPS)              -->
+    <!-- ===================================================================== -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-white scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 sm:mb-16">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2.5">How It Works</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-slate-900 mb-4">
+            Simple, Fast, Zero-Friction Process
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            No scheduling calls or messy email chains. Go from checkout to an interview-ready resume in three clear steps.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          <!-- Step 1 -->
+          <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-midnight text-emerald-400 font-display font-extrabold text-base mb-5 shadow-xs">
+              01
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Checkout Securely</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Select your preferred package on Gumroad—whether you need the Standard Optimization or want to add a Cover Letter or 24-Hour Express delivery.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-midnight text-emerald-400 font-display font-extrabold text-base mb-5 shadow-xs">
+              02
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Upload Resume &amp; Job Description</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Submit your current resume and target role via our quick 2-minute intake form right after checkout—no account or login required.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-500 text-midnight font-display font-extrabold text-base mb-5 shadow-xs">
+              03
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2.5">Receive Your Shortlist-Ready Package</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Get your rewritten <code class="text-xs font-semibold bg-white border border-slate-200 px-1.5 py-0.5 rounded">.DOCX</code> &amp; <code class="text-xs font-semibold bg-white border border-slate-200 px-1.5 py-0.5 rounded">.PDF</code> resume plus your 1-page Match &amp; Changes Brief within 48–72 hours—or 24 hours with Express.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE PRICING SECTION (#pricing)                             -->
+    <!-- ===================================================================== -->
+    <section id="pricing" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2.5">Beta Launch Pricing</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-slate-900 mb-3">
+            One Target Role. Zero Subscriptions.
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg">
+            Lock in our introductory Beta Rate before pricing moves to $99.
+          </p>
+        </div>
+
+        <!-- Centered High-Trust Pricing Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-elevated overflow-hidden">
+          <!-- Dark Navy Card Header -->
+          <div class="bg-midnight px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+            <span class="font-display font-bold text-base sm:text-lg">Standard ATS Resume Optimization</span>
+            <span class="text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">
+              Beta Launch • Save 50%
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <!-- Dynamic Price Header -->
+            <div class="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+              <div class="flex items-baseline gap-3">
+                <span id="pricing-display-total" class="font-display font-extrabold text-5xl tracking-tight text-slate-900">$49</span>
+                <span class="text-xl font-medium text-slate-400 line-through">$99</span>
+                <span class="text-sm font-medium text-slate-500">USD • One-time</span>
+              </div>
+
+              <!-- Bundle Savings Badge (Hidden unless both add-ons are checked) -->
+              <span id="bundle-savings-badge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Bundle Savings Applied! ($5 Off)
+              </span>
+            </div>
+
+            <!-- What's Included Checklist -->
+            <div class="mb-8">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Included in Base Package ($49)</p>
+              <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="text-slate-900">1 ATS-Optimized Resume</strong> delivered in editable .DOCX &amp; .PDF</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="text-slate-900">1-Page "Match &amp; Changes" Brief</strong> showing integrated keywords &amp; tips</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="text-slate-900">100% ATS-Compliant Single-Column Layout</strong> (no text boxes or tables)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="text-slate-900">1 Round of Revisions</strong> included within 5 days of delivery</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span><strong class="text-slate-900">48–72 Hour Delivery</strong> from intake submission</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Interactive Add-On Selector Matching Gumroad Tiers -->
+            <div class="mb-8">
+              <div class="flex items-center justify-between mb-3">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Optional Upgrades</p>
+                <span class="text-xs font-medium text-emerald-700">Select both for $99 Complete Bundle</span>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Add-on 1: Matching Cover Letter (+$25) -->
+                <label class="addon-option flex items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-slate-300 transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input id="addon-cover-letter" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+                    <div>
+                      <p class="text-sm font-semibold text-slate-900">Matching Cover Letter</p>
+                      <p class="text-xs text-slate-500">Tailored to the exact same role, tone, and keywords</p>
+                    </div>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 shrink-0">+$25</span>
+                </label>
+
+                <!-- Add-on 2: 24-Hour Express Delivery (+$30) -->
+                <label class="addon-option flex items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 cursor-pointer hover:border-slate-300 transition-colors">
+                  <div class="flex items-center gap-3">
+                    <input id="addon-express" type="checkbox" class="w-4 h-4 rounded accent-emerald-600 cursor-pointer" />
+                    <div>
+                      <p class="text-sm font-semibold text-slate-900">24-Hour Express Delivery</p>
+                      <p class="text-xs text-slate-500">Priority turnaround for urgent application deadlines</p>
+                    </div>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 shrink-0">+$30</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Live Gumroad Checkout CTA -->
+            <a href="https://codepunchbakery.gumroad.com/l/shortlist-resume" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-xl bg-midnight hover:bg-slate-800 text-white font-bold text-base shadow-md hover:shadow-lg transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+              <span id="pricing-cta-label">Continue to Checkout — $49</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <p class="text-center text-xs text-slate-500 mt-3.5">
+              Select your chosen package on the Gumroad checkout page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. FAQ ACCORDION (#faq)                                               -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 bg-white scroll-mt-16">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-2.5">FAQ</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-slate-900">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-slate-200 border-y border-slate-200">
+          <!-- FAQ 1 -->
+          <div class="faq-item py-5" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900">What is an ATS and why does it matter?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="pt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  ATS stands for Applicant Tracking System—the software companies use (such as Workday, Greenhouse, and Lever) to scan, parse, and rank job applications before a human recruiter sees them. If your resume has formatting traps or misses key role phrasing, it gets filtered out automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item py-5" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900">How do I send my resume and job description?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="pt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Immediately after checkout on Gumroad, you'll see a direct button to our secure 2-minute Tally intake form (also included in your receipt email). Simply upload your current resume and paste the target job description or link—no account or login needed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item py-5" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900">What file formats do I receive?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="pt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  You receive both an editable Microsoft Word (<code class="text-xs font-semibold bg-slate-100 px-1.5 py-0.5 rounded">.DOCX</code>) file and a clean, ATS-safe <code class="text-xs font-semibold bg-slate-100 px-1.5 py-0.5 rounded">.PDF</code> ready to upload to job portals, along with your 1-page Match &amp; Changes Brief.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item py-5" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900">What if I need changes after delivery?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="pt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Every order includes 1 free round of revisions within 5 days of delivery. Just reply to your delivery email with any wording tweaks or updates you'd like adjusted.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item py-5" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none">
+              <span class="font-display font-bold text-base sm:text-lg text-slate-900">How fast is delivery?</span>
+              <svg class="faq-chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content">
+              <div class="overflow-hidden">
+                <p class="pt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Standard turnaround is 48–72 hours from the moment you submit your intake form. If you're applying on a tight deadline, select the 24-Hour Express option at checkout for priority delivery.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. FINAL CTA BANNER                                                   -->
+    <!-- ===================================================================== -->
+    <section class="bg-midnight text-white py-16 sm:py-20 relative overflow-hidden">
+      <div class="absolute inset-0 bg-hero-grid pointer-events-none opacity-60"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white mb-4">
+          Stop getting auto-rejected for roles you're qualified for.
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+          Get a clean, ATS-compliant resume tailored to your target job in 48–72 hours—and start landing interviews.
+        </p>
+        <a href="https://codepunchbakery.gumroad.com/l/shortlist-resume" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-bold text-midnight bg-emerald-400 hover:bg-emerald-300 rounded-xl shadow-glow transition-all active:scale-[0.98]">
+          <span>Optimize My Resume — $49</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL FOOTER                                                        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-800/80 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="font-display font-bold text-sm tracking-wider text-white uppercase">Shortlist Studio</span>
+      </div>
+
+      <p class="text-xs text-slate-500">&copy; 2026 Shortlist Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ---------------------------------------------------------------------
+      // 1. Mobile Navigation Toggle
+      // ---------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // ---------------------------------------------------------------------
+      // 2. Hero Interactive ATS Audit Card (Before / After Toggle)
+      // ---------------------------------------------------------------------
+      const ring = document.getElementById('audit-ring');
+      const scoreText = document.getElementById('audit-score-text');
+      const badge = document.getElementById('audit-badge');
+      const title = document.getElementById('audit-title');
+      const desc = document.getElementById('audit-desc');
+      const metricsContainer = document.getElementById('audit-metrics');
+      const btnHeroBefore = document.getElementById('hero-toggle-before');
+      const btnHeroAfter = document.getElementById('hero-toggle-after');
+
+      const CIRCUMFERENCE = 2 * Math.PI * 50; // ~314.16
+
+      function renderHeroAudit(state) {
+        if (state === 'before') {
+          // Update toggle buttons
+          btnHeroBefore.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-rose-500 text-white shadow-xs';
+          btnHeroAfter.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
+
+          // Update ring & text
+          ring.style.stroke = '#F43F5E'; // rose-500
+          ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.36);
+          scoreText.textContent = '36%';
+
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-2.5';
+          badge.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Auto-Filtered Out
+          `;
+          title.textContent = 'Before: 36% Match — Auto-Filtered';
+          desc.textContent = 'Multi-column formatting errors and missing role keywords prevented this resume from reaching a recruiter.';
+
+          metricsContainer.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-500/30">
+              <p class="text-[11px] text-slate-400">Keyword Match</p>
+              <p class="text-sm font-bold text-rose-400 mt-0.5">34% (Low)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-amber-500/30">
+              <p class="text-[11px] text-slate-400">Format Check</p>
+              <p class="text-sm font-bold text-amber-400 mt-0.5">Errors Found</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-500/30">
+              <p class="text-[11px] text-slate-400">Layout Parse</p>
+              <p class="text-sm font-bold text-rose-400 mt-0.5">Tables / Columns</p>
+            </div>
+          `;
+        } else {
+          // Update toggle buttons
+          btnHeroAfter.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-emerald-500 text-midnight shadow-xs';
+          btnHeroBefore.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
+
+          // Update ring & text
+          ring.style.stroke = '#10B981'; // emerald-500
+          ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.96);
+          scoreText.textContent = '96%';
+
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2.5';
+          badge.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Shortlisted for Human Review
+          `;
+          title.textContent = 'After: 96% ATS Match — Shortlisted';
+          desc.textContent = 'Clean single-column hierarchy parsed cleanly with exact role keywords and quantified impact.';
+
+          metricsContainer.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Keyword Match</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">98% Aligned</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Format Check</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">100% Clean</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Layout Parse</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">No Text Boxes/Tables</p>
+            </div>
+          `;
+        }
+      }
+
+      btnHeroBefore.addEventListener('click', () => renderHeroAudit('before'));
+      btnHeroAfter.addEventListener('click', () => renderHeroAudit('after'));
+
+      // Animate from 0 -> 96% shortly after load
+      renderHeroAudit('after');
+      ring.style.strokeDashoffset = CIRCUMFERENCE;
+      setTimeout(() => {
+        ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.96);
+      }, 200);
+
+      // ---------------------------------------------------------------------
+      // 3. Before & After Showcase Tabs
+      // ---------------------------------------------------------------------
+      const showcaseTabBefore = document.getElementById('showcase-tab-before');
+      const showcaseTabAfter = document.getElementById('showcase-tab-after');
+      const showcaseViewBefore = document.getElementById('showcase-view-before');
+      const showcaseViewAfter = document.getElementById('showcase-view-after');
+      const showcaseDot = document.getElementById('showcase-dot');
+      const showcaseStatus = document.getElementById('showcase-status');
+
+      function setShowcaseTab(mode) {
+        if (mode === 'before') {
+          showcaseViewBefore.classList.remove('hidden');
+          showcaseViewAfter.classList.add('hidden');
+
+          showcaseTabBefore.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-xs';
+          showcaseTabAfter.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+
+          showcaseDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+          showcaseStatus.textContent = 'Before: 36% Match • Filtered Out by ATS';
+        } else {
+          showcaseViewAfter.classList.remove('hidden');
+          showcaseViewBefore.classList.add('hidden');
+
+          showcaseTabAfter.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-xs';
+          showcaseTabBefore.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+
+          showcaseDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+          showcaseStatus.textContent = 'After: 96% ATS Match • Shortlisted';
+        }
+      }
+
+      showcaseTabBefore.addEventListener('click', () => setShowcaseTab('before'));
+      showcaseTabAfter.addEventListener('click', () => setShowcaseTab('after'));
+
+      // ---------------------------------------------------------------------
+      // 4. Interactive Pricing Calculator (Matches Gumroad Tiers)
+      // ---------------------------------------------------------------------
+      const cbCoverLetter = document.getElementById('addon-cover-letter');
+      const cbExpress = document.getElementById('addon-express');
+      const pricingTotalDisplay = document.getElementById('pricing-display-total');
+      const pricingCtaLabel = document.getElementById('pricing-cta-label');
+      const bundleBadge = document.getElementById('bundle-savings-badge');
+
+      function updatePricingTotal() {
+        const hasCover = cbCoverLetter.checked;
+        const hasExpress = cbExpress.checked;
+        let total = 49;
+
+        if (hasCover && hasExpress) {
+          // Complete Package bundle price ($99 instead of $104, saving $5)
+          total = 99;
+          bundleBadge.classList.remove('hidden');
+          bundleBadge.classList.add('inline-flex');
+        } else {
+          if (hasCover) total += 25;
+          if (hasExpress) total += 30;
+          bundleBadge.classList.add('hidden');
+          bundleBadge.classList.remove('inline-flex');
+        }
+
+        pricingTotalDisplay.textContent = `$${total}`;
+        pricingCtaLabel.textContent = `Continue to Checkout — $${total}`;
+      }
+
+      cbCoverLetter.addEventListener('change', updatePricingTotal);
+      cbExpress.addEventListener('change', updatePricingTotal);
+
+      // ---------------------------------------------------------------------
+      // 5. FAQ Accordion
+      // ---------------------------------------------------------------------
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          faqItems.forEach(other => other.setAttribute('data-open', 'false'));
+          item.setAttribute('data-open', isOpen ? 'false' : 'true');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
