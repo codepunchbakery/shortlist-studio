@@ -834,11 +834,10 @@
   <!-- ===================================================================== -->
   <!-- INTERACTIVE JAVASCRIPT                                                -->
   <!-- ===================================================================== -->
-  <script>
+<script>
     document.addEventListener('DOMContentLoaded', () => {
       // ---------------------------------------------------------------------
       // GUMROAD DIRECT-TO-CART CONFIGURATION
-      // Make sure these 4 version names match your Gumroad "Versions" exactly.
       // ---------------------------------------------------------------------
       const GUMROAD_BASE_URL = 'https://codepunchbakery.gumroad.com/l/shortlist-resume';
       const GUMROAD_VARIANTS = {
@@ -853,6 +852,103 @@
         return `${GUMROAD_BASE_URL}?variant=${encodeURIComponent(variantName)}&wanted=true`;
       }
 
+      // ---------------------------------------------------------------------
+      // 1. Mobile Navigation Toggle
+      // ---------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // ---------------------------------------------------------------------
+      // 2. Hero Interactive ATS Audit Card (Before / After Toggle)
+      // ---------------------------------------------------------------------
+      const ring = document.getElementById('audit-ring');
+      const scoreText = document.getElementById('audit-score-text');
+      const badge = document.getElementById('audit-badge');
+      const title = document.getElementById('audit-title');
+      const desc = document.getElementById('audit-desc');
+      const metricsContainer = document.getElementById('audit-metrics');
+      const btnHeroBefore = document.getElementById('hero-toggle-before');
+      const btnHeroAfter = document.getElementById('hero-toggle-after');
+
+      const CIRCUMFERENCE = 2 * Math.PI * 50; // ~314.16
+
+      function renderHeroAudit(state) {
+        if (state === 'before') {
+          btnHeroBefore.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-rose-500 text-white shadow-xs';
+          btnHeroAfter.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
+
+          ring.style.stroke = '#F43F5E';
+          ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.36);
+          scoreText.textContent = '36%';
+
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-2.5';
+          badge.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Auto-Filtered Out
+          `;
+          title.textContent = 'Before: 36% Match — Auto-Filtered';
+          desc.textContent = 'Multi-column formatting errors and missing role keywords prevented this resume from reaching a recruiter.';
+
+          metricsContainer.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-500/30">
+              <p class="text-[11px] text-slate-400">Keyword Match</p>
+              <p class="text-sm font-bold text-rose-400 mt-0.5">34% (Low)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-amber-500/30">
+              <p class="text-[11px] text-slate-400">Format Check</p>
+              <p class="text-sm font-bold text-amber-400 mt-0.5">Errors Found</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-500/30">
+              <p class="text-[11px] text-slate-400">Layout Parse</p>
+              <p class="text-sm font-bold text-rose-400 mt-0.5">Tables / Columns</p>
+            </div>
+          `;
+        } else {
+          btnHeroAfter.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-emerald-500 text-midnight shadow-xs';
+          btnHeroBefore.className = 'px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-400 hover:text-white';
+
+          ring.style.stroke = '#10B981';
+          ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.96);
+          scoreText.textContent = '96%';
+
+          badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2.5';
+          badge.innerHTML = `
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            Shortlisted for Human Review
+          `;
+          title.textContent = 'After: 96% ATS Match — Shortlisted';
+          desc.textContent = 'Clean single-column hierarchy parsed cleanly with exact role keywords and quantified impact.';
+
+          metricsContainer.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Keyword Match</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">98% Aligned</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Format Check</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">100% Clean</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30">
+              <p class="text-[11px] text-slate-400">Layout Parse</p>
+              <p class="text-sm font-bold text-emerald-400 mt-0.5">No Text Boxes/Tables</p>
+            </div>
+          `;
+        }
+      }
+
       btnHeroBefore.addEventListener('click', () => renderHeroAudit('before'));
       btnHeroAfter.addEventListener('click', () => renderHeroAudit('after'));
 
@@ -862,6 +958,41 @@
       setTimeout(() => {
         ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - 0.96);
       }, 200);
+
+      // ---------------------------------------------------------------------
+      // 3. Before & After Showcase Tabs
+      // ---------------------------------------------------------------------
+      const showcaseTabBefore = document.getElementById('showcase-tab-before');
+      const showcaseTabAfter = document.getElementById('showcase-tab-after');
+      const showcaseViewBefore = document.getElementById('showcase-view-before');
+      const showcaseViewAfter = document.getElementById('showcase-view-after');
+      const showcaseDot = document.getElementById('showcase-dot');
+      const showcaseStatus = document.getElementById('showcase-status');
+
+      function setShowcaseTab(mode) {
+        if (mode === 'before') {
+          showcaseViewBefore.classList.remove('hidden');
+          showcaseViewAfter.classList.add('hidden');
+
+          showcaseTabBefore.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-xs';
+          showcaseTabAfter.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+
+          showcaseDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+          showcaseStatus.textContent = 'Before: 36% Match • Filtered Out by ATS';
+        } else {
+          showcaseViewAfter.classList.remove('hidden');
+          showcaseViewBefore.classList.add('hidden');
+
+          showcaseTabAfter.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all bg-white text-slate-900 shadow-xs';
+          showcaseTabBefore.className = 'px-4 sm:px-6 py-2.5 text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900';
+
+          showcaseDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+          showcaseStatus.textContent = 'After: 96% ATS Match • Shortlisted';
+        }
+      }
+
+      showcaseTabBefore.addEventListener('click', () => setShowcaseTab('before'));
+      showcaseTabAfter.addEventListener('click', () => setShowcaseTab('after'));
 
       // ---------------------------------------------------------------------
       // 4. Interactive Pricing Calculator & Quick Checkout Modal (Synced)
@@ -887,7 +1018,6 @@
       const modalCtaLabel = document.getElementById('modal-cta-label');
 
       function syncPackageState(hasCover, hasExpress) {
-        // Keep page & modal checkboxes synced
         cbCoverLetter.checked = hasCover;
         cbExpress.checked = hasExpress;
         modalCbCover.checked = hasCover;
@@ -921,19 +1051,16 @@
 
         const checkoutUrl = getCheckoutUrl(variantKey);
 
-        // Update #pricing section UI & live direct-to-cart href
         pricingTotalDisplay.textContent = `$${total}`;
         pricingCtaLabel.textContent = `Continue to Checkout — $${total}`;
         pricingCheckoutBtn.href = checkoutUrl;
 
-        // Update Quick Checkout Modal UI & live direct-to-cart href
         modalTierName.textContent = GUMROAD_VARIANTS[variantKey];
         modalTotalPrice.textContent = `$${total}`;
         modalCtaLabel.textContent = `Go to Checkout — $${total}`;
         modalCheckoutBtn.href = checkoutUrl;
       }
 
-      // Page checkbox listeners
       cbCoverLetter.addEventListener('change', () => syncPackageState(cbCoverLetter.checked, cbExpress.checked));
       cbExpress.addEventListener('change', () => syncPackageState(cbCoverLetter.checked, cbExpress.checked));
       pricingCompleteBtn.addEventListener('click', () => {
@@ -941,7 +1068,6 @@
         syncPackageState(!isAlreadyComplete, !isAlreadyComplete);
       });
 
-      // Modal checkbox listeners
       modalCbCover.addEventListener('change', () => syncPackageState(modalCbCover.checked, modalCbExpress.checked));
       modalCbExpress.addEventListener('change', () => syncPackageState(modalCbCover.checked, modalCbExpress.checked));
       modalCompleteBtn.addEventListener('click', () => {
@@ -949,7 +1075,6 @@
         syncPackageState(!isAlreadyComplete, !isAlreadyComplete);
       });
 
-      // Modal open / close handlers
       function openCheckoutModal() {
         checkoutModal.classList.remove('hidden');
         checkoutModal.classList.add('flex');
@@ -971,7 +1096,6 @@
         if (e.key === 'Escape' && !checkoutModal.classList.contains('hidden')) closeCheckoutModal();
       });
 
-      // Initialize default state
       syncPackageState(false, false);
 
       // ---------------------------------------------------------------------
